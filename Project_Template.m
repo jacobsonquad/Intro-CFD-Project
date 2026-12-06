@@ -1217,23 +1217,7 @@ if imms==1
 % !************ADD CODING HERE FOR INTRO CFD STUDENTS************ */
 % !************************************************************** */
 
-for k = 1:neq
-    err = zeros(imax,jmax);
-    for j = 1:jmax
-        for i = 1:imax
-            x=(xmax-xmin)*(i-1)/(imax-1);
-            y=(ymax-ymin)*(j-1)/(jmax-1);
-            err(i,j)=abs(u(i,j,k)-umms(x,y,k));
-        end
-    end
-    rL1norm(k)=mean(err(:));
-    rL2norm(k)=sqrt(mean(err(:).^2));
-    rLinfnorm(k)=max(err(:));
-end
-fprintf('MMS discretization error norms (p, u, v):\n');
-fprintf('L1:   %e  %e  %e\n',rL1norm(1),rL1norm(2),rL1norm(3));
-fprintf('L2:   %e  %e  %e\n',rL2norm(1),rL2norm(2),rL2norm(3));
-fprintf('Linf: %e  %e  %e\n',rLinfnorm(1),rLinfnorm(2),rLinfnorm(3));
+
 
 
 end
